@@ -20,6 +20,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="app-version" content="20261225201038">
 <meta name="theme-color" content="#ffd23f">
 <style>
 :root{color-scheme:light;--sky:#ffd23f;--pane:#fffaf0;--ink:#3b1030;--soft:#ffe9a6;--h1:#ff8552;--h2:#f0506e;--orb:#fff6d8;--act:#b81f4a;--on:#fff;--line:#3b103033}
@@ -1056,7 +1057,12 @@ h?.ready?h.ready(start):start(h?.data);setInterval(()=>{ping();laters();if(!s.th
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){fresh();ping();laters()}});
 }</script><script>{
 // تطبيق الموبايل: الشغل من غير نت، ولون شريط الموبايل حسب الصباحي والمسائي
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(g=>document.addEventListener('visibilitychange',()=>{if(!document.hidden)g.update().catch(()=>{})})).catch(()=>{});
+// التحديث لوحده: لو رقم النسخة على الموقع اتغيّر، الصفحة بتتفتح من جديد، بس من الرئيسية ومن غير ما نقطع كلام بيتكتب. publish.sh بيغيّر الرقم
+const V=document.querySelector('meta[name=app-version]').content,free=()=>{const i=x=>document.getElementById(x);return !typed&&!document.hidden&&!i('home').hidden&&i('pform').hidden};let nv='',typed=false;document.addEventListener('input',()=>typed=true);
+const swap=()=>{try{if(!nv||nv===V||!free()||sessionStorage.nv===nv)return;sessionStorage.nv=nv}catch(e){return}location.reload()};
+const look=async()=>{if(document.hidden)return;try{const a=await fetch('version.txt?'+Date.now(),{cache:'no-store'});if(a.ok){nv=(await a.text()).trim();swap()}}catch(e){}};
+look();document.addEventListener('visibilitychange',look);setInterval(look,6e5);new MutationObserver(swap).observe(document.getElementById('home'),{attributes:true,attributeFilter:['hidden']});
 const r=document.documentElement,m=document.querySelector('meta[name=theme-color]'),f=()=>m.content=r.dataset.time==='night'?'#37205f':'#ffd23f';
 new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['data-time']});f();
 }</script></body></html>
