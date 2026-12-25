@@ -3,7 +3,13 @@
 <title>Noorak - نورك</title>
 <meta name="claude:search" content="Noorak, an encouragement app prototype in Egyptian Arabic and English, with a language switch, with a bottom tab bar and an illustrated sky that has a sunny morning theme and a moonlit evening theme. A person picks how they feel, reads a friendly message, reacts to a daily message, picks a situation from a library and answers one question to open a ready-written illustrated swipeable story with practical steps and ready-to-copy text, keeps private notes on the device, designs a kind note as an illustrated picture card with many illustrated backgrounds and ready messages for friends, love, family, work, neighbours and occasions to share, and keeps favourites. Similar to a daily affirmations or mood check-in app.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="fonts/fonts.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-title" content="نورك">
+<meta name="description" content="نورك: كلمة حلوة وحكاية تفيدك وكارت تفرّح بيه حد.">
+<meta name="theme-color" content="#ffd23f">
 <style>
 :root{color-scheme:light;--sky:#ffd23f;--pane:#fffaf0;--ink:#3b1030;--soft:#ffe9a6;--h1:#ff8552;--h2:#f0506e;--orb:#fff6d8;--act:#b81f4a;--on:#fff;--line:#3b103033}
 :root[data-time=night]{color-scheme:dark;--sky:#37205f;--pane:#1d1036;--ink:#fbeee6;--soft:#38245c;--h1:#5a2f78;--h2:#7d3a7c;--orb:#ffeccb;--act:#ff9b85;--on:#2a0d2e;--line:#fbeee633}
@@ -870,4 +876,9 @@ const F=['to','text','from','story','add','ptext'],h=window.claude?.hot;
 h?.snapshot?.(()=>({view,mood,idx,turns,cat,tale,bg,rel,occ,her,f:F.map(i=>$(i).value)}));
 const start=d=>{words();$('pname').value=$('from').value=s.name||'';if(d&&R[d.rel]){rel=d.rel;occ=R[rel][1][d.occ]?d.occ:0;her=!!d.her}given=rx(R[rel][1][occ][2]);$('text').value=given;if(!(d&&BG[d.bg]))bg=R[rel][1][occ][1];if(d&&M[d.mood]&&d.view){mood=d.mood;idx=d.idx|0;if(Array.isArray(d.turns))turns=d.turns;if(CATS[d.cat])cat=d.cat;if(TALES[d.tale])tale=d.tale;if(BG[d.bg])bg=d.bg;d.f?.forEach((v,i)=>{if(F[i])$(F[i]).value=v})}theme();thread();loadFace();gifts();card();go(d&&M[d.mood]&&$(d.view)?d.view:'home')};
 h?.ready?h.ready(start):start(h?.data);setInterval(()=>{ping();if(!s.theme||s.theme==='auto')theme()},6e4);
+}</script><script>{
+// تطبيق الموبايل: الشغل من غير نت، ولون شريط الموبايل حسب الصباحي والمسائي
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+const r=document.documentElement,m=document.querySelector('meta[name=theme-color]'),f=()=>m.content=r.dataset.time==='night'?'#37205f':'#ffd23f';
+new MutationObserver(f).observe(r,{attributes:true,attributeFilter:['data-time']});f();
 }</script></body></html>
