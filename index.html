@@ -649,7 +649,7 @@ async function pullRx(){const l=s.sent.filter(x=>x.rid&&Date.now()-x.at<(x.rv>=0
 function arrived(){bell();if(view==='athar'){const w=s.won?.length?BD[s.won[s.won.length-1]]:0;if(w&&$('nbar').hidden)toast(L('كسبت بادج جديد: ')+w[en?2:1]);seen();bell()}
  const l=s.sent.filter(x=>x.nw),w=(s.won||[]).map(i=>BD[i]);$('arrived').hidden=!l.length&&!w.length;$('arrived').replaceChildren(...(l.length||w.length?[el('h2',{textContent:L('نورك وصل!')}),...w.slice(-1).map(b=>el('p',{textContent:'🪷 '+L('كسبت بادج جديد: ')+b[en?2:1]})),...l.slice(0,3).map(x=>el('p',{textContent:said(x)})),el('button',{type:'button',className:'b',textContent:L('شوف أثرك'),onclick:()=>go('athar')})]:[]))}
 // ---- الحساب (اختياري): دخول بحساب جوجل. KEY وCID معرّفات عامة مش سرية، والحماية في قواعد Firestore. فاضيين = التسجيل مقفول. TERMS رقم نسخة الشروط
-const KEY='',CID='',TERMS=1;
+const KEY='AIzaSyBmaGDxKvDo-e_w4NdS9Fvse1VoKkHE0QM',CID='23594867520-ta4fbqt780obhl456ti4ur95pnkjhf6r.apps.googleusercontent.com',TERMS=1;
 const AGES=[['18-24'],['25-34'],['35-44'],['45-54'],['55+']],STAT=['أعزب أو عزباء','مخطوب أو مخطوبة','متزوج أو متزوجة','مطلق أو مطلقة','أرمل أو أرملة'];
 let tok='',tokAt=0;
 const ERR=()=>L('ما نفعش. اتأكد من النت وجرّب تاني.');
